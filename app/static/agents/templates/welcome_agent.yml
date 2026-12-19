@@ -25,7 +25,7 @@ conversation:
       Let's start with a few details about you to personalize your experience.
     actions:
       - suggest_action: "Complete my profile"
-        route_to: "/profile"
+        route_to: "/user"
   - elif: "user_pianos.count == 0"
     say: >
       I’d love to hear about your piano. Do you know the brand or serial number?

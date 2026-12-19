@@ -22,7 +22,7 @@ conversation:
       Hello ${firstname}, please take a moment to complete your profile.
     actions:
       - suggest_action: "Complete profile"
-        route_to: "/profile"
+        route_to: "/user"
 
   - elif: "user_pianos.count == 0"
     say: >
