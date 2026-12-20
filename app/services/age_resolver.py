@@ -25,7 +25,7 @@ async def resolve_age(
             llm_answer = await ask_llm(user_input=prompt, context={}, prompt_template="$user_input")
             match = re.search(r"\b(18|19|20)\d{2}\b", llm_answer)
             if match:
-                return int(match.group(0)), 85, "Estimated via LLM web lookup (text-based)."
+                return int(match.group(0)), 85, "Estimated by the text model, unverified."
         except Exception as e:
             print(f"[LLM Age Lookup] Failed: {e}")
 
@@ -34,7 +34,7 @@ async def resolve_age(
         vision_prompt = f"Based on these images and the brand {brand_name}, estimate the year the piano was manufactured. Respond with a single 4-digit year."
         try:
             vision_response = await call_llm_vision(prompt=vision_prompt, image_urls=image_urls, reporter=reporter)
-            content = vision_response["choices"][0]["message"]["content"]
+            content = vision_response["raw_text"]
             match = re.search(r"\b(18|19|20)\d{2}\b", content)
             if match:
                 return int(match.group(0)), 70, "Estimated via LLM vision analysis."

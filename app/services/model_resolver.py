@@ -89,7 +89,7 @@ async def resolve_model_name(
             },
             metadata={
                 "llm_backend": "openai",
-                "llm_model": "gpt-5.2",
+                "model_key": "LLM_ENRICHMENT_MODEL",
             },
             reporter=reporter,
         )

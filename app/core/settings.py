@@ -1,29 +1,4 @@
-# ✅ app/core/settings.py
-from pytune_configuration import config, SimpleConfig
-from dotenv import load_dotenv
-import os
-import json
-
-load_dotenv()  
-
-config = config or SimpleConfig()
-
-def get_llm_backend() -> str:
-    return config.LLM_BACKEND
-
-
-def get_openai_key() -> str:
-    return config.OPEN_AI_PYTUNE_API_KEY
-
-
-def get_ollama_url() -> str:
-    return config.OLLAMA_URL
-
-def get_supported_llm_models() -> dict:
-    try:
-        raw = os.getenv("SUPPORTED_LLM_MODELS", '{}')
-        parsed = json.loads(raw)
-        return {k: set(v) for k, v in parsed.items()}
-    except Exception as e:
-        print(f"⚠️ Error parsing SUPPORTED_LLM_MODELS: {e}")
-        return {}
+"""Use the same model catalogue in the router and shared client."""
+from pytune_llm.settings import (
+    config, get_llm_backend, get_openai_key, get_ollama_url, get_supported_llm_models,
+)

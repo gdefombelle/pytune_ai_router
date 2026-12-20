@@ -4,6 +4,7 @@ from uuid import UUID
 from fastapi import Request, HTTPException
 from pytune_auth_common.models.schema import UserOut
 from pytune_llm.task_reporting.reporter import TaskReporter
+from pytune_llm.model_policy import model_for
 from app.models.policy_model import AgentResponse
 from app.core.context_resolver import resolve_user_context
 from app.core.context_enrichment import enrich_context
@@ -116,7 +117,8 @@ async def piano_agent_handler(
                 context=enriched,
                 history=chat_history,
                 user_input="" if is_skip_upload else user_message,
-                model=config.LLM_DEFAULT_MODEL,
+                model=(model_for("LLM_TEXT_MODEL") if config.LLM_BACKEND == "openai"
+                       else getattr(config, "LLM_DEFAULT_MODEL", None)),
                 backend=config.LLM_BACKEND,
                 reporter=reporter,
             )

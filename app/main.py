@@ -159,7 +159,7 @@ STATIC_DIR = Path(__file__).parent / "static"
 if STATIC_DIR.exists():
     app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
-# 🎧 TTS audio files (OpenAI speech synthesis)
+# 🎧 TTS audio files (Voxtral and cached audio)
 TTS_AUDIO_DIR = Path(os.getenv("TTS_AUDIO_DIR", "/tmp/pytune/tts"))
 TTS_AUDIO_DIR.mkdir(parents=True, exist_ok=True)
 

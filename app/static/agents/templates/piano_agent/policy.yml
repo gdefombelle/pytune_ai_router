@@ -148,7 +148,7 @@ metadata:
   lang: en
   allow_interruptions: true
   llm_backend: gemini
-  llm_model: gemini-2.0-flash
+  llm_model: gemini-3.5-flash-lite
   memory: true
   form_context_key: first_piano
   phase: identify
