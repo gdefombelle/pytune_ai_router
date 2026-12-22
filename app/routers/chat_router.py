@@ -7,6 +7,7 @@ from pytune_data.models import UserContext
 import asyncio
 
 router = APIRouter(prefix="/ai/chat")
+demo_router = APIRouter(prefix=router.prefix)
 
 @router.post("/message")
 async def chat_handler(
@@ -42,7 +43,7 @@ async def chat_handler(
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-@router.get("/stream")
+@demo_router.get("/stream")
 async def chat_stream(request: Request):
     """
     Stream de test : envoie une réponse caractère par caractère.
